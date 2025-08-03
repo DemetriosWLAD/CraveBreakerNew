@@ -1,0 +1,33 @@
+modules = ["python-3.11"]
+
+[nix]
+channel = "stable-24_05"
+packages = ["curl", "git"]
+
+[workflows]
+runButton = "Test Bot Full"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Test Bot Full"
+
+[[workflows.workflow]]
+name = "Test Bot Full"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "export TELEGRAM_BOT_TOKEN=$TEST_TELEGRAM_BOT_TOKEN && python test_with_bot.py"
+waitForPort = 5000
+
+[deployment]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
